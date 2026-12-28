@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle OHQS v1.9.0 (55 forms, 53 5-module packs, 67 overlays) into zero-fetch site/closeout-data.js."""
+"""Bundle OHQS v1.10.0 (59 forms, 57 5-module packs, 71 overlays) into zero-fetch site/closeout-data.js."""
 
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ def main() -> None:
     overlays_doc = json.loads((OHQS_DIR / "city-overlays.v1.json").read_text(encoding="utf-8"))
     overlays_raw = overlays_doc["overlays"]
 
-    assert len(forms_raw) == 55, f"Expected 55 forms, got {len(forms_raw)}"
-    assert len(packs_raw) == 53, f"Expected 53 5-module packs, got {len(packs_raw)}"
-    assert len(overlays_raw) == 67, f"Expected 67 overlays, got {len(overlays_raw)}"
+    assert len(forms_raw) == 59, f"Expected 59 forms, got {len(forms_raw)}"
+    assert len(packs_raw) == 57, f"Expected 57 5-module packs, got {len(packs_raw)}"
+    assert len(overlays_raw) == 71, f"Expected 71 overlays, got {len(overlays_raw)}"
 
     packs_by_id = {p["pack_id"]: p for p in packs_raw}
 
@@ -89,7 +89,7 @@ def main() -> None:
         )
 
     payload = {
-        "ohqs_version": "1.9.0",
+        "ohqs_version": "1.10.0",
         "counts": {
             "trades": len(trades),
             "five_module_packs": len(packs_raw),
@@ -104,7 +104,7 @@ def main() -> None:
 
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
     OUT_JS.write_text(
-        "// Auto-generated from OHQS v1.9.0 (CC BY 4.0) by scripts/sync_closeout_data.py.\n"
+        "// Auto-generated from OHQS v1.10.0 (CC BY 4.0) by scripts/sync_closeout_data.py.\n"
         "window.OHQS_CLOSEOUT_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
