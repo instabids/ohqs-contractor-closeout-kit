@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Contractor Closeout, Punch-List &amp; Final Inspection Kit — 55 Trades · 67 Municipal Overlays</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.9.0 (55 trade packs and 67 municipal overlays across 45 U.S. states + DC)."
+    />
+    <link rel="canonical" href="https://instabids.github.io/ohqs-contractor-closeout-kit/" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --warn-bg: #fffbeb;
+        --warn-border: #fcd34d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      header {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 2.1rem 1.25rem 1.85rem;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        margin: 0 0 0.4rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5eead4;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0 0 0.6rem;
+        font-size: 1.85rem;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 0.5rem;
+        color: #e2e8f0;
+        max-width: 82ch;
+      }
+      .sub {
+        margin: 0 0 1.1rem;
+        color: #cbd5e1;
+        font-size: 0.9rem;
+        max-width: 82ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.46rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #042f2e;
+      }
+      .btn.light {
+        background: #ffffff;
+        color: var(--ink);
+        border-color: #cbd5e1;
+      }
+      .btn.light:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      main {
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.8rem;
+        margin-bottom: 1.35rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.35rem;
+      }
+      .stat span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .panel h2 {
+        margin: 0 0 0.4rem;
+        font-size: 1.22rem;
+      }
+      .panel-sub {
+        margin: 0 0 0.9rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.8rem;
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 0.28rem;
+      }
+      input[type="text"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        background: #fff;
+        color: var(--ink);
+      }
+      .check-list {
+        list-style: none;
+        padding: 0;
+        margin: 0.6rem 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+      .check-item.done {
+        background: var(--accent-soft);
+        border-color: #99f6e4;
+      }
+      .check-item input[type="checkbox"] {
+        margin-top: 0.25rem;
+        width: 1rem;
+        height: 1rem;
+      }
+      .check-text {
+        flex: 1;
+        font-size: 0.9rem;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.12rem 0.45rem;
+        border-radius: 6px;
+        background: #e2e8f0;
+        color: #334155;
+        margin-left: 0.4rem;
+      }
+      .tag.def {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .tag.touch {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .tag.doc {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .disclaimer-box {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        border-radius: 8px;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.84rem;
+        margin-top: 0.85rem;
+      }
+      .quote-box {
+        border-left: 3px solid var(--accent);
+        background: #f8fafc;
+        padding: 0.45rem 0.75rem;
+        margin: 0.45rem 0;
+        font-size: 0.85rem;
+      }
+      .small-list {
+        margin: 0.35rem 0 0;
+        padding-left: 1.2rem;
+        font-size: 0.88rem;
+      }
+      .add-row {
+        display: grid;
+        grid-template-columns: 1.5fr 2fr 1fr auto;
+        gap: 0.55rem;
+        margin-top: 0.8rem;
+        align-items: end;
+      }
+      @media (max-width: 720px) {
+        .add-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .export-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .status-note {
+        font-size: 0.84rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--accent);
+      }
+      @media print {
+        header,
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .panel {
+          border: 1px solid #cbd5e1;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.9.0 Project Closeout Studio</p>
+        <h1>Home Remodel Punch-List, Final Inspection &amp; Project Closeout Kit</h1>
+        <p class="lead">
+          Build a trade-specific final walkthrough punch-list, municipal final-inspection sign-off tracker, and O&amp;M / warranty closeout packet powered by bundled Open Home Quote Standard (OHQS v1.9.0) trade packs and official municipal permit overlays across 45 U.S. states + DC.
+        </p>
+        <p class="sub">
+          100% client-side in browser memory — zero cookies, zero browser storage, zero runtime network requests, zero invented dollar prices, and no legal advice.
+        </p>
+        <div class="actions">
+          <button type="button" id="btn-print-top" class="btn primary">Print / Save PDF</button>
+          <button type="button" id="btn-md-top" class="btn">Download Markdown (.md)</button>
+          <button type="button" id="btn-json-top" class="btn">Download JSON (.json)</button>
+          <a class="btn" href="https://github.com/instabids/ohqs-contractor-closeout-kit" rel="noopener noreferrer">GitHub Repo</a>
+          <a class="btn" href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats" aria-label="Bundled OHQS summary">
+        <div class="stat"><strong id="stat-trades">55</strong><span>OHQS v1.9.0 Trade Packs (53 5-Module)</span></div>
+        <div class="stat"><strong id="stat-overlays">67</strong><span>Municipal Overlays (45 States + DC / 53 Cities)</span></div>
+        <div class="stat"><strong id="stat-walkthrough">0 / 0</strong><span>Walkthrough Punch-List Completed</span></div>
+        <div class="stat"><strong id="stat-closeout">0 / 0</strong><span>Inspection &amp; O&amp;M Items Completed</span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="setup-h">
+        <h2 id="setup-h">1. Project, Trade &amp; Municipal Overlay Setup</h2>
+        <p class="panel-sub">Select a bundled OHQS v1.9.0 trade scope pack and optional municipal overlay. Entries stay strictly in browser memory and are never uploaded or stored.</p>
+        <div class="form-grid">
+          <div>
+            <label for="project-title">Project Label (Optional, No PII Needed)</label>
+            <input id="project-title" type="text" placeholder="e.g., Main Roof Replacement — Final Walkthrough" />
+          </div>
+          <div>
+            <label for="walkthrough-date">Walkthrough Date</label>
+            <input id="walkthrough-date" type="date" />
+          </div>
+          <div>
+            <label for="trade-select">OHQS v1.9.0 Trade Scope Pack (55 Packs)</label>
+            <select id="trade-select"></select>
+          </div>
+          <div>
+            <label for="overlay-select">Municipal Permit Overlay (67 Overlays · 45 States + DC)</label>
+            <select id="overlay-select"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="walkthrough-h">
+        <h2 id="walkthrough-h">2. Trade-by-Trade Final Walkthrough &amp; Punch-List</h2>
+        <p id="trade-meta" class="panel-sub"></p>
+        <ul id="walkthrough-list" class="check-list"></ul>
+
+        <div class="add-row no-print">
+          <div>
+            <label for="custom-location">Room / Area</label>
+            <input id="custom-location" type="text" placeholder="e.g., South Eave / Master Bath" />
+          </div>
+          <div>
+            <label for="custom-item">Punch-List Item Description</label>
+            <input id="custom-item" type="text" placeholder="e.g., Caulk trim joint and align downspout strap" />
+          </div>
+          <div>
+            <label for="custom-severity">Category</label>
+            <select id="custom-severity">
+              <option value="Deficiency">Deficiency</option>
+              <option value="Touch-up">Touch-up</option>
+              <option value="Documentation">Documentation</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="add-punch-btn" class="btn light">Add Punch Item</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="inspection-h">
+        <h2 id="inspection-h">3. Final Municipal Inspection Sign-Off Tracker</h2>
+        <p id="overlay-meta" class="panel-sub"></p>
+        <ul id="inspection-list" class="check-list"></ul>
+        <div id="overlay-quotes"></div>
+        <div id="overlay-sources"></div>
+        <div id="overlay-disclaimer" class="disclaimer-box"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="om-h">
+        <h2 id="om-h">4. O&amp;M Manuals, Manufacturer Warranties &amp; Closeout Packet</h2>
+        <p class="panel-sub">Informational closeout documentation checklist only — not legal advice. Never invent prices or financial terms.</p>
+        <ul id="om-list" class="check-list"></ul>
+      </section>
+
+      <section class="panel no-print" aria-labelledby="export-h">
+        <h2 id="export-h">5. Offline Export &amp; Canonical Resources</h2>
+        <div class="export-bar" style="margin-bottom:0.85rem;">
+          <button type="button" id="btn-print" class="btn primary">Print / Save PDF</button>
+          <button type="button" id="btn-md" class="btn light">Download Markdown (.md)</button>
+          <button type="button" id="btn-json" class="btn light">Download Closeout JSON (.json)</button>
+          <span id="export-status" class="status-note" aria-live="polite"></span>
+        </div>
+        <ul class="small-list">
+          <li><a href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Contractor Bid-Sheet Builder (instabids.ai)</a> — Create written apples-to-apples OHQS scope sheets before hiring</li>
+          <li><a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Reference Hub (instabids.ai)</a> — State and municipal permit lookup guides</li>
+          <li><a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Trade &amp; Municipal Overlay Coverage Matrix (instabids.ai)</a></li>
+          <li><a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a> — Describe a home job once and compare written contractor bids on the same scope</li>
+        </ul>
+      </section>
+
+      <footer>
+        Code: <strong>MIT License</strong> · Bundled OHQS v1.9.0 Data: <strong>CC BY 4.0</strong> · Maintained by <strong>InstaBids Labs, Inc.</strong>
+        (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>) ·
+        <a href="https://github.com/instabids/ohqs-contractor-closeout-kit" rel="noopener noreferrer">GitHub Source</a>.
+        All checklists and municipal public-record summaries are provided for general informational context only and are not legal advice. Zero cookies, zero storage, zero runtime network requests, zero invented prices.
+      </footer>
+    </main>
+
+    <script src="./closeout-data.js"></script>
+    <script>
+      const DATA = window.OHQS_CLOSEOUT_DATA;
+      const trades = DATA.trades;
+      const overlays = DATA.overlays;
+
+      const BASE_OM_ITEMS = [
+        { id: "om-final-card", text: "Municipal final inspection sign-off card or certificate of completion received", tag: "Inspection" },
+        { id: "om-manuals", text: "Manufacturer operation & maintenance (O&M) manuals collected for installed equipment", tag: "O&M" },
+        { id: "om-serials", text: "Equipment model numbers, serial numbers, and filter/part specifications recorded", tag: "O&M" },
+        { id: "om-warranties", text: "Manufacturer warranty documents and registration instructions gathered", tag: "Warranty" },
+        { id: "om-workmanship", text: "Written contractor workmanship warranty terms and service contact received", tag: "Warranty" },
+        { id: "om-asbuilt", text: "Final paint codes, tile/material product labels, and shutoff valve/breaker labels documented", tag: "Closeout" },
+        { id: "om-lien", text: "Written closeout & lien-waiver documentation reviewed (informational reminder only; not legal advice)", tag: "Documentation" },
+        { id: "om-cleanup", text: "Site debris removed, magnetic nail/fastener sweep complete, and access areas restored", tag: "Walkthrough" }
+      ];
+
+      const BASE_INSPECTION_ITEMS = [
+        { id: "insp-permit-number", text: "Permit number posted and matches the final written project scope" },
+        { id: "insp-rough", text: "All required rough-in, dry-in, or framing inspections passed prior to cover-up" },
+        { id: "insp-final", text: "Final building/trade inspection scheduled and signed off by local building official" },
+        { id: "insp-closeout-record", text: "Permit status confirmed closed/finaled in the local municipal portal or receipt" }
+      ];
+
+      const state = {
+        selectedPackId: trades[0].pack_id,
+        selectedOverlayId: "",
+        walkthroughDone: new Set(),
+        inspectionDone: new Set(),
+        omDone: new Set(),
+        customPunch: []
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function getTrade() {
+        return trades.find((t) => t.pack_id === state.selectedPackId) || trades[0];
+      }
+
+      function getOverlay() {
+        return overlays.find((o) => o.overlay_id === state.selectedOverlayId) || null;
+      }
+
+      function getWalkthroughRows() {
+        const t = getTrade();
+        const seeded = (t.scope_items || []).map((txt, idx) => ({
+          id: "scope:" + t.pack_id + ":" + idx,
+          text: txt,
+          tag: "OHQS Scope",
+          tagClass: "tag"
+        }));
+        const custom = state.customPunch
+          .filter((p) => p.packId === t.pack_id)
+          .map((p) => ({
+            id: p.id,
+            text: (p.location ? "[" + p.location + "] " : "") + p.text,
+            tag: p.severity,
+            tagClass: p.severity === "Deficiency" ? "tag def" : p.severity === "Touch-up" ? "tag touch" : "tag doc"
+          }));
+        return [...seeded, ...custom];
+      }
+
+      function getInspectionRows() {
+        const ov = getOverlay();
+        const rows = BASE_INSPECTION_ITEMS.map((item) => ({
+          id: "base:" + item.id,
+          text: item.text,
+          tag: "Standard"
+        }));
+        if (ov) {
+          (ov.submittal_checklist || []).forEach((item, idx) => {
+            rows.push({
+              id: "ov:" + ov.overlay_id + ":sub:" + idx,
+              text: item,
+              tag: ov.city + ", " + ov.state
+            });
+          });
+        }
+        return rows;
+      }
+
+      function updateStats() {
+        const wRows = getWalkthroughRows();
+        const wDone = wRows.filter((r) => state.walkthroughDone.has(r.id)).length;
+        const iRows = getInspectionRows();
+        const iDone = iRows.filter((r) => state.inspectionDone.has(r.id)).length;
+        const omDone = BASE_OM_ITEMS.filter((r) => state.omDone.has(r.id)).length;
+        el("stat-walkthrough").textContent = wDone + " / " + wRows.length;
+        el("stat-closeout").textContent = (iDone + omDone) + " / " + (iRows.length + BASE_OM_ITEMS.length);
+      }
+
+      function renderCheckList(ulEl, rows, doneSet) {
+        ulEl.textContent = "";
+        for (const row of rows) {
+          const li = document.createElement("li");
+          const isDone = doneSet.has(row.id);
+          li.className = "check-item" + (isDone ? " done" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isDone;
+          cb.id = "cb-" + row.id;
+          cb.addEventListener("change", () => {
+            if (cb.checked) doneSet.add(row.id);
+            else doneSet.delete(row.id);
+            li.className = "check-item" + (cb.checked ? " done" : "");
+            updateStats();
+          });
+          li.appendChild(cb);
+
+          const span = document.createElement("label");
+          span.htmlFor = cb.id;
+          span.className = "check-text";
+          span.style.marginBottom = "0";
+          span.style.fontWeight = "400";
+          span.style.color = "var(--ink)";
+          span.textContent = row.text;
+
+          if (row.tag) {
+            const badge = document.createElement("span");
+            badge.className = row.tagClass || "tag";
+            badge.textContent = row.tag;
+            span.appendChild(badge);
+          }
+
+          li.appendChild(span);
+          ulEl.appendChild(li);
+        }
+      }
+
+      function renderAll() {
+        const t = getTrade();
+        const ov = getOverlay();
+
+        el("trade-meta").textContent =
+          "Pack: " + t.pack_id + " (" + t.job_mode + ") · " +
+          (t.has_five_module ? "5-module OHQS v1.9.0 pack" : "Bilingual OHQS v1.9.0 scope form") +
+          " · " + (t.exclusions ? t.exclusions.length : 0) + " standard exclusions documented.";
+
+        renderCheckList(el("walkthrough-list"), getWalkthroughRows(), state.walkthroughDone);
+
+        if (ov) {
+          el("overlay-meta").textContent =
+            ov.city + ", " + ov.state + " (" + ov.county + " County) — " +
+            ov.local_building_department + " · " + ov.ordinance_or_packet + " (Checked: " + ov.checked_on + ")";
+        } else {
+          el("overlay-meta").textContent =
+            "Nationwide U.S. standard inspection checklist active. Pick any of the 67 bundled municipal overlays above to load city-specific permit closeout items and official public-record references.";
+        }
+        renderCheckList(el("inspection-list"), getInspectionRows(), state.inspectionDone);
+
+        const quotesEl = el("overlay-quotes");
+        const sourcesEl = el("overlay-sources");
+        const discEl = el("overlay-disclaimer");
+        quotesEl.textContent = "";
+        sourcesEl.textContent = "";
+        discEl.textContent = "";
+
+        if (ov) {
+          if (ov.permit_required_summary_en) {
+            const sumP = document.createElement("p");
+            sumP.style.fontSize = "0.88rem";
+            sumP.style.marginTop = "0.75rem";
+            const strong = document.createElement("strong");
+            strong.textContent = "Permit Summary: ";
+            sumP.appendChild(strong);
+            sumP.appendChild(document.createTextNode(ov.permit_required_summary_en));
+            quotesEl.appendChild(sumP);
+          }
+          for (const vq of ov.verbatim_quotes || []) {
+            const qb = document.createElement("div");
+            qb.className = "quote-box";
+            const st = document.createElement("strong");
+            st.textContent = vq.source_id + ": ";
+            qb.appendChild(st);
+            qb.appendChild(document.createTextNode('"' + vq.quote + '"'));
+            quotesEl.appendChild(qb);
+          }
+          const sh = document.createElement("h3");
+          sh.style.fontSize = "0.95rem";
+          sh.style.margin = "0.75rem 0 0.25rem";
+          sh.textContent = "Official Public-Record Sources & Capture Digests";
+          sourcesEl.appendChild(sh);
+          const ul = document.createElement("ul");
+          ul.className = "small-list";
+          for (const u of ov.source_urls || []) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = u;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = u;
+            li.appendChild(a);
+            ul.appendChild(li);
+          }
+          for (const [k, digest] of Object.entries(ov.capture_sha256s || {})) {
+            const li = document.createElement("li");
+            li.textContent = "SHA-256 (" + k + "): " + digest;
+            ul.appendChild(li);
+          }
+          sourcesEl.appendChild(ul);
+          discEl.textContent = ov.public_disclaimer;
+        } else {
+          discEl.textContent = DATA.default_disclaimer;
+        }
+
+        renderCheckList(el("om-list"), BASE_OM_ITEMS, state.omDone);
+        updateStats();
+      }
+
+      function buildPacketObject() {
+        const t = getTrade();
+        const ov = getOverlay();
+        return {
+          schema: "ohqs-closeout-packet/v1.0.0",
+          ohqs_version: DATA.ohqs_version,
+          project_label: el("project-title").value.trim() || (t.pack_id + " Closeout Packet"),
+          walkthrough_date: el("walkthrough-date").value || "",
+          trade_pack_id: t.pack_id,
+          municipal_overlay: ov
+            ? {
+                overlay_id: ov.overlay_id,
+                city: ov.city,
+                state: ov.state,
+                building_department: ov.local_building_department,
+                source_urls: ov.source_urls,
+                public_disclaimer: ov.public_disclaimer
+              }
+            : null,
+          walkthrough_items: getWalkthroughRows().map((r) => ({
+            text: r.text,
+            category: r.tag,
+            completed: state.walkthroughDone.has(r.id)
+          })),
+          inspection_items: getInspectionRows().map((r) => ({
+            text: r.text,
+            source: r.tag,
+            completed: state.inspectionDone.has(r.id)
+          })),
+          om_and_warranty_items: BASE_OM_ITEMS.map((r) => ({
+            text: r.text,
+            category: r.tag,
+            completed: state.omDone.has(r.id)
+          })),
+          disclaimer: ov ? ov.public_disclaimer : DATA.default_disclaimer
+        };
+      }
+
+      function buildMarkdown(pkt) {
+        const lines = [
+          "# " + pkt.project_label,
+          "",
+          "- **OHQS Standard:** `v" + pkt.ohqs_version + "`",
+          "- **Trade Pack:** `" + pkt.trade_pack_id + "`",
+          "- **Walkthrough Date:** " + (pkt.walkthrough_date || "Not set"),
+          "- **Municipal Overlay:** " + (pkt.municipal_overlay ? pkt.municipal_overlay.city + ", " + pkt.municipal_overlay.state + " (" + pkt.municipal_overlay.building_department + ")" : "Nationwide standard checklist"),
+          "",
+          "## Final Walkthrough & Punch-List",
+          ...pkt.walkthrough_items.map((x) => "- [" + (x.completed ? "x" : " ") + "] " + x.text + " _(" + x.category + ")_"),
+          "",
+          "## Municipal Final Inspection Sign-Off",
+          ...pkt.inspection_items.map((x) => "- [" + (x.completed ? "x" : " ") + "] " + x.text + " _(" + x.source + ")_"),
+          "",
+          "## O&M Manuals, Manufacturer Warranties & Closeout Packet",
+          ...pkt.om_and_warranty_items.map((x) => "- [" + (x.completed ? "x" : " ") + "] " + x.text + " _(" + x.category + ")_"),
+          "",
+          "## Public Disclaimer",
+          "> " + pkt.disclaimer
+        ];
+        return lines.join("\n") + "\n";
+      }
+
+      function downloadFile(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        el("export-status").textContent = "Downloaded " + filename;
+      }
+
+      // Populate selectors
+      const tradeSelect = el("trade-select");
+      for (const t of trades) {
+        const opt = document.createElement("option");
+        opt.value = t.pack_id;
+        opt.textContent = t.pack_id + " (" + t.job_mode + ")";
+        tradeSelect.appendChild(opt);
+      }
+
+      const overlaySelect = el("overlay-select");
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = "Nationwide U.S. Standard Checklist (No City Overlay)";
+      overlaySelect.appendChild(noneOpt);
+      const sortedOverlays = [...overlays].sort((a, b) => (a.state + a.city + a.trade_slug).localeCompare(b.state + b.city + b.trade_slug));
+      for (const ov of sortedOverlays) {
+        const opt = document.createElement("option");
+        opt.value = ov.overlay_id;
+        opt.textContent = ov.state + " — " + ov.city + " (" + ov.trade_slug + ")";
+        overlaySelect.appendChild(opt);
+      }
+
+      tradeSelect.addEventListener("change", () => {
+        state.selectedPackId = tradeSelect.value;
+        renderAll();
+      });
+      overlaySelect.addEventListener("change", () => {
+        state.selectedOverlayId = overlaySelect.value;
+        renderAll();
+      });
+
+      el("add-punch-btn").addEventListener("click", () => {
+        const txt = el("custom-item").value.trim();
+        if (!txt) return;
+        state.customPunch.push({
+          id: "custom:" + Date.now() + ":" + state.customPunch.length,
+          packId: state.selectedPackId,
+          location: el("custom-location").value.trim(),
+          text: txt,
+          severity: el("custom-severity").value
+        });
+        el("custom-item").value = "";
+        el("custom-location").value = "";
+        renderAll();
+      });
+
+      const doPrint = () => window.print();
+      const doMd = () => {
+        const pkt = buildPacketObject();
+        downloadFile(buildMarkdown(pkt), "text/markdown;charset=utf-8", pkt.trade_pack_id + "-closeout-packet.md");
+      };
+      const doJson = () => {
+        const pkt = buildPacketObject();
+        downloadFile(JSON.stringify(pkt, null, 2) + "\n", "application/json;charset=utf-8", pkt.trade_pack_id + "-closeout-packet.json");
+      };
+
+      el("btn-print").addEventListener("click", doPrint);
+      el("btn-print-top").addEventListener("click", doPrint);
+      el("btn-md").addEventListener("click", doMd);
+      el("btn-md-top").addEventListener("click", doMd);
+      el("btn-json").addEventListener("click", doJson);
+      el("btn-json-top").addEventListener("click", doJson);
+
+      el("stat-trades").textContent = String(DATA.counts.trades);
+      el("stat-overlays").textContent = String(DATA.counts.overlays);
+      renderAll();
+    </script>
+  </body>
+</html>

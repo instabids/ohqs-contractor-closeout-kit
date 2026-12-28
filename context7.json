@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OHQS Contractor Closeout & Punch-List Kit",
+  "description": "Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.9.0 (55 trade packs, 53 live 5-module packs, and 67 municipal overlays across 45 states + DC) with offline Print/PDF, Markdown, and JSON exports.",
+  "folders": ["site", "scripts", "tests"],
+  "excludeFolders": [".git"],
+  "rules": [
+    "Keep site/index.html 100% DOM-safe (zero innerHTML/outerHTML), zero cookies/storage, and zero runtime external fetch() calls.",
+    "Never invent dollar prices, retainage amounts, or legal advice; preserve verbatim municipal overlay disclaimers.",
+    "Keep rel=\"nofollow noopener noreferrer\" on all https://instabids.ai links."
+  ]
+}
