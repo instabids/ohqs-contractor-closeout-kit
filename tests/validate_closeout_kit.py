@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.11.0 data, DOM safety, and link hygiene."""
+"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.11.1 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 

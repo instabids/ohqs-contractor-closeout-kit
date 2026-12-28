@@ -6,7 +6,7 @@
     <title>OHQS Contractor Closeout, Punch-List &amp; Final Inspection Kit — 59 Trades · 75 Municipal Overlays</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.11.0 (59 trade packs and 75 municipal overlays across 45 U.S. states + DC)."
+      content="Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.11.1 (59 trade packs and 75 municipal overlays across 45 U.S. states + DC)."
     />
     <link rel="canonical" href="https://instabids.github.io/ohqs-contractor-closeout-kit/" />
     <style>
@@ -278,10 +278,10 @@
   <body>
     <header>
       <div class="wrap">
-        <p class="eyebrow">InstaBids Open Source · OHQS v1.11.0 Project Closeout Studio</p>
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.11.1 Project Closeout Studio</p>
         <h1>Home Remodel Punch-List, Final Inspection &amp; Project Closeout Kit</h1>
         <p class="lead">
-          Build a trade-specific final walkthrough punch-list, municipal final-inspection sign-off tracker, and O&amp;M / warranty closeout packet powered by bundled Open Home Quote Standard (OHQS v1.11.0) trade packs and official municipal permit overlays across 45 U.S. states + DC.
+          Build a trade-specific final walkthrough punch-list, municipal final-inspection sign-off tracker, and O&amp;M / warranty closeout packet powered by bundled Open Home Quote Standard (OHQS v1.11.1) trade packs and official municipal permit overlays across 45 U.S. states + DC.
         </p>
         <p class="sub">
           100% client-side in browser memory — zero cookies, zero browser storage, zero runtime network requests, zero invented dollar prices, and no legal advice.
@@ -298,7 +298,7 @@
 
     <main class="wrap">
       <section class="stats" aria-label="Bundled OHQS summary">
-        <div class="stat"><strong id="stat-trades">59</strong><span>OHQS v1.11.0 Trade Packs (57 5-Module)</span></div>
+        <div class="stat"><strong id="stat-trades">59</strong><span>OHQS v1.11.1 Trade Packs (57 5-Module)</span></div>
         <div class="stat"><strong id="stat-overlays">75</strong><span>Municipal Overlays (45 States + DC / 61 Cities)</span></div>
         <div class="stat"><strong id="stat-walkthrough">0 / 0</strong><span>Walkthrough Punch-List Completed</span></div>
         <div class="stat"><strong id="stat-closeout">0 / 0</strong><span>Inspection &amp; O&amp;M Items Completed</span></div>
@@ -306,7 +306,7 @@
 
       <section class="panel" aria-labelledby="setup-h">
         <h2 id="setup-h">1. Project, Trade &amp; Municipal Overlay Setup</h2>
-        <p class="panel-sub">Select a bundled OHQS v1.11.0 trade scope pack and optional municipal overlay. Entries stay strictly in browser memory and are never uploaded or stored.</p>
+        <p class="panel-sub">Select a bundled OHQS v1.11.1 trade scope pack and optional municipal overlay. Entries stay strictly in browser memory and are never uploaded or stored.</p>
         <div class="form-grid">
           <div>
             <label for="project-title">Project Label (Optional, No PII Needed)</label>
@@ -317,7 +317,7 @@
             <input id="walkthrough-date" type="date" />
           </div>
           <div>
-            <label for="trade-select">OHQS v1.11.0 Trade Scope Pack (59 Packs)</label>
+            <label for="trade-select">OHQS v1.11.1 Trade Scope Pack (59 Packs)</label>
             <select id="trade-select"></select>
           </div>
           <div>
@@ -387,7 +387,7 @@
       </section>
 
       <footer>
-        Code: <strong>MIT License</strong> · Bundled OHQS v1.11.0 Data: <strong>CC BY 4.0</strong> · Maintained by <strong>InstaBids Labs, Inc.</strong>
+        Code: <strong>MIT License</strong> · Bundled OHQS v1.11.1 Data: <strong>CC BY 4.0</strong> · Maintained by <strong>InstaBids Labs, Inc.</strong>
         (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>) ·
         <a href="https://github.com/instabids/ohqs-contractor-closeout-kit" rel="noopener noreferrer">GitHub Source</a>.
         All checklists and municipal public-record summaries are provided for general informational context only and are not legal advice. Zero cookies, zero storage, zero runtime network requests, zero invented prices.
@@ -530,7 +530,7 @@
 
         el("trade-meta").textContent =
           "Pack: " + t.pack_id + " (" + t.job_mode + ") · " +
-          (t.has_five_module ? "5-module OHQS v1.11.0 pack" : "Bilingual OHQS v1.11.0 scope form") +
+          (t.has_five_module ? "5-module OHQS v1.11.1 pack" : "Bilingual OHQS v1.11.1 scope form") +
           " · " + (t.exclusions ? t.exclusions.length : 0) + " standard exclusions documented.";
 
         renderCheckList(el("walkthrough-list"), getWalkthroughRows(), state.walkthroughDone);
