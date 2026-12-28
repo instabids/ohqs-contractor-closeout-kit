@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.16.0 data, DOM safety, and link hygiene."""
+"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.17.0 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 91, f"Expected 91 trades, got {len(trades)}"
-    assert sum(1 for t in trades if t["has_five_module"]) == 89
+    assert len(trades) == 95, f"Expected 95 trades, got {len(trades)}"
+    assert sum(1 for t in trades if t["has_five_module"]) == 93
     assert len(overlays) == 77, f"Expected 77 overlays, got {len(overlays)}"
 
     trade_ids = {t["pack_id"] for t in trades}
@@ -94,7 +94,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=89 overlays={len(overlays)} "
+        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=93 overlays={len(overlays)} "
         f"jurisdictions={len(states)} cities={len(cities)} zero_fetch=true zero_innerHTML=true"
     )
 
