@@ -1,8 +1,8 @@
-cff-version: 1.2.1
-message: "If you reference this open closeout kit or bundled OHQS v1.11.1 checklists, please cite it as below."
+cff-version: 1.2.2
+message: "If you reference this open closeout kit or bundled OHQS v1.11.2 checklists, please cite it as below."
 type: software
 title: "OHQS Home Remodel Punch-List, Final Inspection & Project Closeout Kit"
-version: 1.2.1
+version: 1.2.2
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/instabids/ohqs-contractor-closeout-kit"
@@ -17,4 +17,4 @@ keywords:
   - project-closeout
   - home-improvement
   - civic-tech
-abstract: "Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.11.1 (59 trade packs and 75 municipal permit overlays across 45 U.S. states + DC) with offline Print/PDF, Markdown, and JSON exports."
+abstract: "Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.11.2 (59 trade packs and 75 municipal permit overlays across 45 U.S. states + DC) with offline Print/PDF, Markdown, and JSON exports."
