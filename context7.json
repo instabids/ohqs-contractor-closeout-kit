@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "OHQS Contractor Closeout & Punch-List Kit",
-  "description": "Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.10.0 (59 trade packs, 57 live 5-module packs, and 71 municipal overlays across 45 states + DC) with offline Print/PDF, Markdown, and JSON exports.",
+  "description": "Zero-dependency, zero-cookie client-side Home Remodel Punch-List, Final Inspection & Project Closeout Packet Builder powered by bundled OHQS v1.11.0 (59 trade packs, 57 live 5-module packs, and 75 municipal overlays across 45 states + DC) with offline Print/PDF, Markdown, and JSON exports.",
   "folders": ["site", "scripts", "tests"],
   "excludeFolders": [".git"],
   "rules": [

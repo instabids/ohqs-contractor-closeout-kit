@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.10.0 data, DOM safety, and link hygiene."""
+"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.11.0 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def main() -> None:
     overlays = bundle["overlays"]
     assert len(trades) == 59, f"Expected 59 trades, got {len(trades)}"
     assert sum(1 for t in trades if t["has_five_module"]) == 57
-    assert len(overlays) == 71, f"Expected 71 overlays, got {len(overlays)}"
+    assert len(overlays) == 75, f"Expected 75 overlays, got {len(overlays)}"
 
     trade_ids = {t["pack_id"] for t in trades}
     assert not (trade_ids & EXCLUDED_PACKS), f"Excluded Wave 14 pack leaked: {trade_ids & EXCLUDED_PACKS}"
@@ -38,7 +38,7 @@ def main() -> None:
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
     assert len(states) == 46 and "DC" in states, f"Expected 46 jurisdictions, got {len(states)}"
-    assert len(cities) == 57, f"Expected 57 cities, got {len(cities)}"
+    assert len(cities) == 61, f"Expected 61 cities, got {len(cities)}"
     assert not (states & EXCLUDED_STATES), f"Held state leaked: {states & EXCLUDED_STATES}"
 
     for o in overlays:

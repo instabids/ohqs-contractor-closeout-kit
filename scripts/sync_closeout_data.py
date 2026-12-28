@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle OHQS v1.10.0 (59 forms, 57 5-module packs, 71 overlays) into zero-fetch site/closeout-data.js."""
+"""Bundle OHQS v1.11.0 (59 forms, 57 5-module packs, 75 overlays) into zero-fetch site/closeout-data.js."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def main() -> None:
 
     assert len(forms_raw) == 59, f"Expected 59 forms, got {len(forms_raw)}"
     assert len(packs_raw) == 57, f"Expected 57 5-module packs, got {len(packs_raw)}"
-    assert len(overlays_raw) == 71, f"Expected 71 overlays, got {len(overlays_raw)}"
+    assert len(overlays_raw) == 75, f"Expected 75 overlays, got {len(overlays_raw)}"
 
     packs_by_id = {p["pack_id"]: p for p in packs_raw}
 
@@ -32,17 +32,17 @@ def main() -> None:
         measurements = []
         if pk:
             for si in pk.get("scope_items") or []:
-                lbl = si.get("label") or {}
+                lbl = si.get("public_text") or si.get("label") or {}
                 txt = lbl.get("en") if isinstance(lbl, dict) else str(lbl)
                 if txt:
                     scope_items.append(txt)
             for ex in pk.get("exclusions") or []:
-                lbl = ex.get("label") or {}
+                lbl = ex.get("public_text") or ex.get("label") or {}
                 txt = lbl.get("en") if isinstance(lbl, dict) else str(lbl)
                 if txt:
                     exclusions.append(txt)
             for sm in pk.get("site_measurements") or []:
-                lbl = sm.get("label") or {}
+                lbl = sm.get("public_text") or sm.get("label") or {}
                 txt = lbl.get("en") if isinstance(lbl, dict) else str(lbl)
                 unit = sm.get("unit") or ""
                 if txt:
@@ -89,7 +89,7 @@ def main() -> None:
         )
 
     payload = {
-        "ohqs_version": "1.10.0",
+        "ohqs_version": "1.11.0",
         "counts": {
             "trades": len(trades),
             "five_module_packs": len(packs_raw),
@@ -104,7 +104,7 @@ def main() -> None:
 
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
     OUT_JS.write_text(
-        "// Auto-generated from OHQS v1.10.0 (CC BY 4.0) by scripts/sync_closeout_data.py.\n"
+        "// Auto-generated from OHQS v1.11.0 (CC BY 4.0) by scripts/sync_closeout_data.py.\n"
         "window.OHQS_CLOSEOUT_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
