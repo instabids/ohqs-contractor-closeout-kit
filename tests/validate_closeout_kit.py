@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.14.0 data, DOM safety, and link hygiene."""
+"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.15.0 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-EXCLUDED_PACKS = {
+WAVE23_PACKS = {
     "retaining_wall.installation",
     "sprinkler_system.installation",
     "sprinkler_system.repair",
@@ -33,12 +33,12 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 83, f"Expected 83 trades, got {len(trades)}"
-    assert sum(1 for t in trades if t["has_five_module"]) == 81
+    assert len(trades) == 87, f"Expected 87 trades, got {len(trades)}"
+    assert sum(1 for t in trades if t["has_five_module"]) == 85
     assert len(overlays) == 77, f"Expected 77 overlays, got {len(overlays)}"
 
     trade_ids = {t["pack_id"] for t in trades}
-    assert not (trade_ids & EXCLUDED_PACKS), f"Excluded Wave 14 pack leaked: {trade_ids & EXCLUDED_PACKS}"
+    assert WAVE23_PACKS.issubset(trade_ids), f"Missing published Wave 23 packs: {WAVE23_PACKS - trade_ids}"
 
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
@@ -94,7 +94,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=81 overlays={len(overlays)} "
+        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=85 overlays={len(overlays)} "
         f"jurisdictions={len(states)} cities={len(cities)} zero_fetch=true zero_innerHTML=true"
     )
 
