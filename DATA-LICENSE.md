@@ -1,9 +1,9 @@
 # Data License & Public-Record Attribution
 
 - **Application Code (`site/index.html`, `scripts/`, `tests/`):** [MIT License](LICENSE) — © 2026 InstaBids Labs, Inc.
-- **Bundled Open Home Quote Standard (`OHQS v1.13.0`) Data (`site/closeout-data.js`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — © 2026 InstaBids Labs, Inc., comprising:
-  - `75` published bilingual OHQS v1 scope forms (`303` questions)
-  - `73` live 5-module residential trade packs
+- **Bundled Open Home Quote Standard (`OHQS v1.14.0`) Data (`site/closeout-data.js`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — © 2026 InstaBids Labs, Inc., comprising:
+  - `83` published bilingual OHQS v1 scope forms (`335` questions)
+  - `81` live 5-module residential trade packs
   - `77` published flagship municipal permit overlays across `45` U.S. states + DC (`63` cities) grounded in dated official municipal and state public records
 
 All permit summaries and closeout checklists are provided for general informational context only and are not legal advice. Confirm final inspection, permit closeout, and documentation requirements directly with your local building department or a qualified local professional.

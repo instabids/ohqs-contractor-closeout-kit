@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.13.0 data, DOM safety, and link hygiene."""
+"""Validate ohqs-contractor-closeout-kit bundled OHQS v1.14.0 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -12,14 +12,10 @@ SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
 EXCLUDED_PACKS = {
-    "adu.installation",
-    "concrete_leveling.repair",
-    "epoxy_garage_floor.installation",
-    "french_drain.installation",
-    "gutter_guard.installation",
-    "metal_roofing.installation",
-    "spray_foam_insulation.installation",
-    "water_softener.installation",
+    "retaining_wall.installation",
+    "sprinkler_system.installation",
+    "sprinkler_system.repair",
+    "stucco.repair",
 }
 REQUIRED_LINKS = [
     "https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder",
@@ -37,8 +33,8 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 75, f"Expected 75 trades, got {len(trades)}"
-    assert sum(1 for t in trades if t["has_five_module"]) == 73
+    assert len(trades) == 83, f"Expected 83 trades, got {len(trades)}"
+    assert sum(1 for t in trades if t["has_five_module"]) == 81
     assert len(overlays) == 77, f"Expected 77 overlays, got {len(overlays)}"
 
     trade_ids = {t["pack_id"] for t in trades}
@@ -98,7 +94,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=73 overlays={len(overlays)} "
+        f"CLOSEOUT_KIT_OK trades={len(trades)} five_module=81 overlays={len(overlays)} "
         f"jurisdictions={len(states)} cities={len(cities)} zero_fetch=true zero_innerHTML=true"
     )
 
